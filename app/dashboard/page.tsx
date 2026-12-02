@@ -39,45 +39,9 @@ export default async function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      {/* PAGE HEADER */}
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#d9541e]">
-            Dashboard / Overview
-          </p>
-
-          <h1 className="mt-2 font-heading text-3xl font-semibold text-[#111111]">
-            Welcome back, {displayName}!
-          </h1>
-
-          <p className="mt-2 text-sm text-[#777777]">
-            Manage your AsWeCelebrate account from here.
-          </p>
-        </div>
-
-        <LogoutButton />
-      </header>
-
       {/* ACCOUNT INFORMATION */}
       <section className="rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-sm sm:p-8">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f3eee3]">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#d9541e"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="12" cy="8" r="5" />
-              <path d="M20 21a8 8 0 0 0-16 0" />
-            </svg>
-          </div>
-
           <div>
             <h2 className="font-heading text-xl font-semibold text-[#111111]">
               Account Information
