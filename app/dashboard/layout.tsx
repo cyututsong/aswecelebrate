@@ -9,8 +9,7 @@ import { BiSupport } from "react-icons/bi";
 import { createClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/auth/logout-button";
 import { redirect } from "next/navigation";
-import { error } from "console";
-import Images from "next/image";
+import DashboardNavigation from "@/components/dashboard/dashboard-navigation";
 
 export default async function DashboardLayout({
   children,
@@ -52,71 +51,7 @@ export default async function DashboardLayout({
         </Link>
 
         {/* NAVIGATION */}
-        <nav className="flex flex-col gap-2">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-white/40">
-            Main Menu
-          </p>
-
-          <Link
-            href="/dashboard"
-            className="rounded-lg bg-[#d9541e] px-4 py-3 text-sm font-semibold text-white"
-          >
-            <MdDashboard className="mr-2 inline-block text-lg" />
-            Overview
-          </Link>
-
-          <Link
-            href="/dashboard/analytics"
-            className="rounded-lg px-4 py-3 text-sm text-white/60"
-          >
-            <GrAnalytics className="mr-2 inline-block text-lg" />
-            Analytics
-          </Link>
-
-          <Link
-            href="/dashboard/listings"
-            className="rounded-lg px-4 py-3 text-sm text-white/60"
-          >
-            <RiServiceBellLine className="mr-2 inline-block text-lg" />
-            My Listings
-          </Link>
-
-          <Link
-            href="/dashboard/inquiries"
-            className="rounded-lg px-4 py-3 text-sm text-white/60"
-          >
-            <ImQuotesLeft className="mr-2 inline-block text-lg" />
-            Inquiries
-          </Link>
-
-          <Link
-            href="/dashboard/reviews"
-            className="rounded-lg px-4 py-3 text-sm text-white/60"
-          >
-            <AiOutlineMessage className="mr-2 inline-block text-lg" />
-            Reviews
-          </Link>
-
-          <p className="mt-5 mb-2 text-xs font-semibold uppercase tracking-widest text-white/40">
-            Account
-          </p>
-
-          <Link
-            href="/dashboard/settings"
-            className="rounded-lg px-4 py-3 text-sm text-white/60"
-          >
-            <PiGearBold className="mr-2 inline-block text-lg" />
-            Settings
-          </Link>
-
-          <Link
-            href="/dashboard/support"
-            className="rounded-lg px-4 py-3 text-sm text-white/60"
-          >
-            <BiSupport className="mr-2 inline-block text-lg" />
-            Support
-          </Link>
-        </nav>
+        <DashboardNavigation />
 
         <div className="mt-auto hidden border-t border-white/10 pt-5 lg:block">
           <LogoutButton />
