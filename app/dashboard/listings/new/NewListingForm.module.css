@@ -199,7 +199,6 @@
 }
 .formStack label,
 .packageEditor label {
-  display: grid;
   gap: 9px;
   color: #25231f;
   font-size: 0.92rem;
