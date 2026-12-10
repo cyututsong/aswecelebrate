@@ -78,7 +78,7 @@
   transition: width 0.35s;
 }
 .wizardMain {
-  width: min(100% - 40px, 760px);
+  width: min(100% - 40px, 1000px);
   margin: 0 auto;
   padding: clamp(32px, 6vh, 64px) 0 60px;
   flex: 1;
@@ -141,7 +141,7 @@
 }
 .categoryGrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .categoryCard {
@@ -569,8 +569,8 @@
     padding: 8px 13px;
   }
   .wizardMain {
-    width: min(100% - 32px, 760px);
-    padding: 32px 0 42px;
+    width: min(100% - 32px, 60px);
+    padding: 32px 0 10px;
   }
   .stepHeadingRow {
     margin-bottom: 24px;

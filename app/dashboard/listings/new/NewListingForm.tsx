@@ -447,24 +447,6 @@ export default function NewListingForm({ categories }: Props) {
 
   return (
     <main className={Style.listingWizard}>
-      <header className={Style.wizardHeader}>
-        <button
-          className={Style.brand}
-          type="button"
-          onClick={() => router.push("/dashboard/listings")}
-        >
-          As<span>We</span>Celebrate
-        </button>
-        <div className={Style.headerCenter}>Create your business listing</div>
-        <button
-          className={Style.exitButton}
-          type="button"
-          onClick={() => router.push("/dashboard/listings")}
-        >
-          Save & exit
-        </button>
-      </header>
-
       <div className={Style.wizardProgress}>
         <div style={{ width: `${((step + 1) / stepTitles.length) * 100}%` }} />
       </div>
@@ -563,7 +545,7 @@ export default function NewListingForm({ categories }: Props) {
               />
             </label>
             <label>
-              Short tagline <span className={Style.optional}>Optional</span>
+              Short tagline
               <input
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
@@ -573,7 +555,6 @@ export default function NewListingForm({ categories }: Props) {
             </label>
             <label>
               Business description{" "}
-              <span className={Style.optional}>Optional</span>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -865,32 +846,6 @@ export default function NewListingForm({ categories }: Props) {
                 placeholder="https://x.com/yourbusiness"
               />
             </label>
-            <div className={Style.sectionDivider}>
-              <span>General pricing (optional)</span>
-            </div>
-            <div className={Style.twoCol}>
-              <label>
-                Price range
-                <input
-                  value={priceRange}
-                  onChange={(e) => setPriceRange(e.target.value)}
-                  placeholder="e.g. ₱15,000–₱50,000"
-                />
-              </label>
-              <label>
-                Currency
-                <select
-                  value={currency}
-                  onChange={(e) => setCurrency(e.target.value)}
-                >
-                  <option value="PHP">PHP — Philippine Peso</option>
-                  <option value="AUD">AUD — Australian Dollar</option>
-                  <option value="USD">USD — US Dollar</option>
-                  <option value="SGD">SGD — Singapore Dollar</option>
-                  <option value="EUR">EUR — Euro</option>
-                </select>
-              </label>
-            </div>
           </div>
         )}
 
@@ -1143,9 +1098,6 @@ export default function NewListingForm({ categories }: Props) {
         >
           {step === 0 ? "Cancel" : "Back"}
         </button>
-        <div className={Style.footerStep}>
-          {stepTitles[step]} <span>·</span> {step + 1} of 7
-        </div>
         {step < 6 ? (
           <button
             type="button"
