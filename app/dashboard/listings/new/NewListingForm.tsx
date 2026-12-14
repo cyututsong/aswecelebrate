@@ -11,6 +11,14 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Style from "./NewListingForm.module.css";
 
+import { FaHotel } from "react-icons/fa";
+import { IoIosMic } from "react-icons/io";
+import { MdFace4 } from "react-icons/md";
+import { ImCamera } from "react-icons/im";
+import { MdCake } from "react-icons/md";
+import { AiOutlineUsergroupAdd } from "react-icons/ai";
+import { IoFastFoodOutline } from "react-icons/io5";
+
 type Category = {
   id: string;
   name: string;
@@ -272,6 +280,7 @@ export default function NewListingForm({ categories }: Props) {
     if (packages.length >= 5) return;
     setPackages((old) => [...old, emptyPackage()]);
   };
+
   const updatePackage = (
     index: number,
     key: keyof ListingPackage,
@@ -507,21 +516,29 @@ export default function NewListingForm({ categories }: Props) {
                 }}
               >
                 <span className={Style.categorySymbol}>
-                  {category.name.toLowerCase().includes("venue")
-                    ? "⌂"
-                    : category.name.toLowerCase().includes("cater")
-                      ? "♨"
-                      : category.name.toLowerCase().includes("makeup")
-                        ? "✦"
-                        : category.name.toLowerCase().includes("flor")
-                          ? "❀"
-                          : category.name.toLowerCase().includes("cake")
-                            ? "♧"
-                            : category.name.toLowerCase().includes("gown")
-                              ? "◇"
-                              : category.name.toLowerCase().includes("sound")
-                                ? "♫"
-                                : "✧"}
+                  {category.name.toLowerCase().includes("venue") ? (
+                    <FaHotel />
+                  ) : category.name.toLowerCase().includes("cater") ? (
+                    <IoFastFoodOutline />
+                  ) : category.name.toLowerCase().includes("makeup") ? (
+                    <MdFace4 />
+                  ) : category.name.toLowerCase().includes("event") ? (
+                    <IoIosMic />
+                  ) : category.name.toLowerCase().includes("flor") ? (
+                    "❀"
+                  ) : category.name.toLowerCase().includes("cake") ? (
+                    <MdCake />
+                  ) : category.name.toLowerCase().includes("gown") ? (
+                    "◇"
+                  ) : category.name.toLowerCase().includes("photo") ? (
+                    <ImCamera />
+                  ) : category.name.toLowerCase().includes("sound") ? (
+                    "♫"
+                  ) : category.name.toLowerCase().includes("coordinator") ? (
+                    <AiOutlineUsergroupAdd />
+                  ) : (
+                    "✧"
+                  )}
                 </span>
                 <strong>{category.name}</strong>
                 <span className={Style.categoryCheck}>
@@ -858,6 +875,42 @@ export default function NewListingForm({ categories }: Props) {
               </p>
               <span>{packages.length}/5 packages</span>
             </div>
+
+            {/* General Pricing */}
+            <article className={Style.packageEditor}>
+              <div className={Style.packageTop}>
+                <h3>General Pricing</h3>
+              </div>
+
+              <p>Provide an estimated price range for your services.</p>
+
+              <div className={Style.twoCol}>
+                <label>
+                  Currency
+                  <select
+                    value={currency}
+                    onChange={(e) => setCurrency(e.target.value)}
+                  >
+                    <option value="PHP">PHP - Philippine Peso</option>
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                  </select>
+                </label>
+
+                <label>
+                  General Price Range
+                  <input
+                    type="text"
+                    maxLength={100}
+                    value={priceRange}
+                    onChange={(e) => setPriceRange(e.target.value)}
+                    placeholder="e.g. ₱15,000 - ₱50,000"
+                  />
+                </label>
+              </div>
+            </article>
+
             {packages.map((pkg, index) => (
               <article className={Style.packageEditor} key={index}>
                 <div className={Style.packageTop}>
@@ -1036,14 +1089,11 @@ export default function NewListingForm({ categories }: Props) {
                 <p>No attributes selected</p>
               )}
             </ReviewSection>
-            <ReviewSection title="Contact & pricing" onEdit={() => jumpTo(4)}>
+            <ReviewSection title="Contact" onEdit={() => jumpTo(4)}>
               <p>
                 {email || "No email"} · {phone || "No phone"}
               </p>
               {website && <p>{website}</p>}
-              <p>
-                General range: {priceRange || "Not specified"} {currency}
-              </p>
               <div className={Style.reviewSocials}>
                 {Object.entries(social)
                   .filter(([, v]) => v)
@@ -1058,6 +1108,9 @@ export default function NewListingForm({ categories }: Props) {
               title={`Pricing packages (${packages.length})`}
               onEdit={() => jumpTo(5)}
             >
+              <p>
+                General range: {priceRange || "Not specified"} {currency}
+              </p>
               {packages.length ? (
                 packages.map((p, i) => (
                   <p key={i}>
