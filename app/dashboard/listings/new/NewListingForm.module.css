@@ -433,7 +433,9 @@
   font: inherit;
   font-weight: 750;
   cursor: pointer;
+  font-size: 0.92rem;
 }
+
 .addPackage:hover {
   border-color: var(--orange);
   background: #fff3e9;
