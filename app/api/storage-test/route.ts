@@ -2,10 +2,17 @@ import { NextResponse } from "next/server";
 import fs from "node:fs/promises";
 import path from "node:path";
 
-function authorized(request: Request) {
-  const secret = process.env.STORAGE_TEST_SECRET;
+function checkAuthorization(request: Request) {
+  const expected = process.env.STORAGE_TEST_SECRET ?? "";
+  const received = request.headers.get("x-storage-test-secret") ?? "";
 
-  return !!secret && request.headers.get("x-storage-test-secret") === secret;
+  return {
+    authorized: expected.length > 0 && expected === received,
+    secretConfigured: expected.length > 0,
+    headerReceived: received.length > 0,
+    expectedLength: expected.length,
+    receivedLength: received.length,
+  };
 }
 
 const testFile = path.join(
@@ -15,8 +22,10 @@ const testFile = path.join(
 );
 
 export async function POST(request: Request) {
-  if (!authorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = checkAuthorization(request);
+
+  if (!auth.authorized) {
+    return NextResponse.json(auth, { status: 401 });
   }
 
   try {
@@ -35,8 +44,10 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
-  if (!authorized(request)) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const auth = checkAuthorization(request);
+
+  if (!auth.authorized) {
+    return NextResponse.json(auth, { status: 401 });
   }
 
   try {
