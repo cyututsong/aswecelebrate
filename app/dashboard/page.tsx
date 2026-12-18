@@ -39,7 +39,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      {/* ACCOUNT INFORMATION */}
+      {/* ACCOUNT INFORMATIONS */}
       <section className="rounded-2xl border border-[#e5dfd3] bg-white p-6 shadow-sm sm:p-8">
         <div className="flex items-center gap-4">
           <div>
