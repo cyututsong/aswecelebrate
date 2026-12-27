@@ -609,3 +609,137 @@
     padding: 17px;
   }
 }
+
+/* Image upload step */
+
+.imageUploadArea {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px dashed #c9bfb0;
+  border-radius: 14px;
+  background: #faf8f3;
+}
+
+.imageUploadInfo strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.imageUploadInfo p {
+  margin: 5px 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.imageUploadArea input[type="file"] {
+  display: none;
+}
+
+.imageUploadCount {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.imageUploadProgress {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e5dfd5;
+}
+
+.imageUploadProgress > div {
+  height: 100%;
+  background: #d9541e;
+  border-radius: inherit;
+  transition: width 0.2s ease;
+}
+
+.uploadedImageGrid,
+.reviewImageGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.uploadedImageItem {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f3eee3;
+}
+
+.uploadedImageItem > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.uploadedImageNumber {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #111;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.removeUploadedImage {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: #d9541e;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.removeUploadedImage:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.uploadedImageName {
+  display: block;
+  overflow: hidden;
+  padding: 8px;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reviewImageGrid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .uploadedImageGrid,
+  .reviewImageGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .imageUploadArea {
+    padding: 16px;
+  }
+}
